@@ -1,6 +1,5 @@
 
 import PaddleHub from "../assets/v2/PaddleHub.jpg";
-import PaddleQ from "../assets/v2/PaddleQ.png";
 import { ArrowUpRight, CircleDot } from "lucide-react";
 
 function OngoingProjects() {
@@ -14,16 +13,6 @@ function OngoingProjects() {
       status: "In Progress",
       category: "Full-stack development",
       number: "01",
-    },
-    {
-      name: "PaddleQ",
-      image: PaddleQ,
-      description:
-        "A pocket pickleball queue system for family gatherings, friend meetups, and group games, featuring easy player queuing, smart rotation, live scores, and a podium to showcase top players.",
-      progress: 100,
-      status: "In Progress",
-      category: "Web application",
-      number: "02",
     },
   ];
 

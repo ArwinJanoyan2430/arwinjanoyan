@@ -15,9 +15,17 @@ const PREVIEW_COUNT = 3;
 
 function Experiences() {
   const [expandedItems, setExpandedItems] = useState({});
+  const [mobileDetailsOpen, setMobileDetailsOpen] = useState({});
 
   const toggleExpanded = (key) => {
     setExpandedItems((current) => ({
+      ...current,
+      [key]: !current[key],
+    }));
+  };
+
+  const toggleMobileDetails = (key) => {
+    setMobileDetailsOpen((current) => ({
       ...current,
       [key]: !current[key],
     }));
@@ -47,6 +55,7 @@ function Experiences() {
         {experiences.map((item, index) => {
           const itemKey = `${item.year}-${item.company}-${item.title}`;
           const isExpanded = Boolean(expandedItems[itemKey]);
+          const isMobileDetailsOpen = Boolean(mobileDetailsOpen[itemKey]);
           const hasMore = item.roles.length > PREVIEW_COUNT;
 
           const visibleRoles = isExpanded
@@ -91,6 +100,22 @@ function Experiences() {
                       <h2 className="pixel-font mt-2 text-base leading-relaxed text-zinc-950 dark:text-white sm:mt-3 sm:text-2xl sm:leading-snug">
                         {item.title}
                       </h2>
+
+                      <button
+                        type="button"
+                        onClick={() => toggleMobileDetails(itemKey)}
+                        aria-expanded={isMobileDetailsOpen}
+                        className="ibm-mono mt-3 inline-flex min-h-9 items-center gap-2 text-[9px] font-medium uppercase tracking-[0.14em] text-zinc-500 transition hover:text-zinc-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400 dark:text-zinc-400 dark:hover:text-white sm:hidden"
+                      >
+                        {isMobileDetailsOpen
+                          ? "Hide key contributions"
+                          : "View key contributions"}
+                        {isMobileDetailsOpen ? (
+                          <ArrowUp size={13} aria-hidden="true" />
+                        ) : (
+                          <ArrowDown size={13} aria-hidden="true" />
+                        )}
+                      </button>
                     </div>
 
                     {(item.location || item.duration) && (
@@ -121,7 +146,7 @@ function Experiences() {
                   </div>
 
                   {/* Contributions and Skills */}
-                  <div className="mt-5 grid gap-7 border-t border-zinc-200 pt-5 dark:border-zinc-800 sm:mt-7 sm:gap-8 sm:pt-6 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12">
+                  <div className={`${isMobileDetailsOpen ? "grid" : "hidden"} mt-5 gap-7 border-t border-zinc-200 pt-5 dark:border-zinc-800 sm:mt-7 sm:grid sm:gap-8 sm:pt-6 lg:grid-cols-[1.35fr_0.65fr] lg:gap-12`}>
                     <div className="min-w-0">
                       <h3 className="ibm-mono text-[9px] font-semibold uppercase tracking-[0.16em] text-zinc-400 dark:text-zinc-500 sm:tracking-[0.2em]">
                         Key contributions

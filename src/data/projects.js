@@ -1,6 +1,11 @@
 import Kstock from "../assets/v2/Kstock.png";
 import nike from "../assets/v2/nike.png";
 import aralflow from "../assets/aralflow.png";
+import PaddleQ from "../assets/v2/PaddleQ.png";
+import IQTest from "../assets/v2/iqtest/Screenshot 2026-12-03 121834.png";
+import IQTestShowcase1 from "../assets/v2/iqtest/showcase1.png";
+import IQTestShowcase2 from "../assets/v2/iqtest/showcase2.png";
+import IQTestShowcase3 from "../assets/v2/iqtest/showcase3.png";
 
 //rj insurance services
 import RJ from "../assets/v2/rj/rj-insurance.png";
@@ -20,6 +25,34 @@ import sales from "../assets/v2/omboystore/salesreport.png";
 import b1 from "../assets/v2/bscents/b1.png";
 
 const projects = [
+  {
+    id: 8,
+    images: [IQTest, IQTestShowcase1, IQTestShowcase2, IQTestShowcase3],
+    title: "IQ Test Platform",
+    subtitle: "IQ Assessment & Admin Workspace",
+    description:
+      "An assessment platform for managing timed and untimed IQ tests, monitoring participant sessions, reviewing results, and sending completed reports to Google Sheets.",
+    technologies: ["Assessment platform", "Google Sheets integration"],
+    private: true,
+    clientProject: true,
+    liveLink: "#",
+    githubLink: "#",
+  },
+  {
+    id: 7,
+    images: [PaddleQ],
+    title: "PaddleQ",
+    subtitle: "Pickleball Queue & Scoring System",
+    description:
+      "A pocket pickleball queue system for family gatherings, friend meetups, and group games, featuring easy player queuing, smart rotation, live scores, and a podium to showcase top players.",
+    technologies: ["Web application"],
+    private: false,
+    clientProject: false,
+    variant: "directory",
+    category: "Pickleball Queue System",
+    liveLink: "https://paddleq.vercel.app/",
+    githubLink: "#",
+  },
   {
     id: 1,
     images: [b1],
