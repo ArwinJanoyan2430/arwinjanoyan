@@ -35,6 +35,7 @@ const projects = [
     technologies: ["Assessment platform", "Google Sheets integration"],
     private: true,
     clientProject: true,
+    imageFit: "contain",
     liveLink: "#",
     githubLink: "#",
   },

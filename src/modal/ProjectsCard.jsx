@@ -21,6 +21,7 @@ export default function ProjectCard({
   clientProject = false,
   variant = "default",
   category,
+  imageFit = "cover",
 }) {
   const projectImages = images?.length ? images : image ? [image] : [];
   const [activeImage, setActiveImage] = useState(0);
@@ -106,7 +107,7 @@ export default function ProjectCard({
               src={projectImages[activeImage]}
               alt={`${title} project preview ${activeImage + 1} of ${projectImages.length}`}
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-105"
+              className={`absolute inset-0 h-full w-full transition duration-700 ease-out ${imageFit === "contain" ? "object-contain" : "object-cover group-hover:scale-105"}`}
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center bg-zinc-50 dark:bg-zinc-800">
